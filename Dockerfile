@@ -28,4 +28,4 @@ COPY --from=builder /hooty /usr/local/bin/hooty
 EXPOSE 8080
 
 ENTRYPOINT ["hooty"]
-CMD ["serve", "-c", "/app/config.yaml"]
+CMD ["serve"]

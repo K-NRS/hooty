@@ -5,13 +5,26 @@ type WebhookEvent struct {
 	Event        string       `json:"event"`
 	ID           int          `json:"id"`
 	Content      string       `json:"content"`
-	MessageType  string       `json:"message_type"` // incoming, outgoing
+	MessageType  interface{}  `json:"message_type"` // can be string or int (0=incoming, 1=outgoing)
 	ContentType  string       `json:"content_type"` // text, input_select, etc.
 	Private      bool         `json:"private"`
 	Conversation Conversation `json:"conversation"`
 	Sender       Contact      `json:"sender"`
 	Account      Account      `json:"account"`
 	Inbox        Inbox        `json:"inbox"`
+}
+
+// IsIncoming returns true if the message is from a contact (incoming)
+func (e *WebhookEvent) IsIncoming() bool {
+	switch v := e.MessageType.(type) {
+	case string:
+		return v == "incoming"
+	case float64:
+		return int(v) == 0
+	case int:
+		return v == 0
+	}
+	return false
 }
 
 type Conversation struct {
@@ -75,7 +88,7 @@ type Inbox struct {
 type Message struct {
 	ID           int                    `json:"id"`
 	Content      string                 `json:"content"`
-	MessageType  string                 `json:"message_type"`
+	MessageType  interface{}            `json:"message_type"` // can be string or int
 	ContentType  string                 `json:"content_type"`
 	Private      bool                   `json:"private"`
 	SenderID     int                    `json:"sender_id"`

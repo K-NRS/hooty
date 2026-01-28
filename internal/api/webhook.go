@@ -31,7 +31,7 @@ func (s *Server) handleWebhook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if event.MessageType != "incoming" {
+	if !event.IsIncoming() {
 		w.WriteHeader(http.StatusOK)
 		return
 	}

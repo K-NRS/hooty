@@ -12,14 +12,3 @@ deploy:
 routing:
   port: 8080
   health_path: /health
-
-env:
-  # Set via secrets or servel env
-  # CHATWOOT_URL: https://chat.example.com
-  # CHATWOOT_API_KEY: xxx
-  # LLM_API_KEY: xxx
-
-volumes:
-  - target: /app/config.yaml
-    source: ./config.yaml
-    type: config
