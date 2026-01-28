@@ -1,0 +1,68 @@
+# Hooty Configuration Example
+# Copy to config.yaml and fill in your values
+
+server:
+  port: 8080
+
+chatwoot:
+  url: "https://chat.example.com"
+  api_key: "your-chatwoot-api-key"
+  account_id: 1
+
+llm:
+  # Provider: claude, openai, openrouter, ollama
+  provider: "claude"
+  model: "claude-sonnet-4-20250514"
+  api_key: "your-api-key"
+  # base_url: "http://localhost:11434"  # For ollama
+  max_tokens: 1024
+  temperature: 0.7
+  system: |
+    You are a helpful customer support assistant. Be friendly, concise, and professional.
+    If you cannot help with something, offer to connect the user with a human agent.
+
+handoff:
+  enabled: true
+  confidence_threshold: 0.3
+  max_auto_responses: 10
+  handoff_message: "Let me connect you with a human agent who can better assist you."
+  assign_to_team_id: 1
+  trigger_keywords:
+    - "speak to human"
+    - "talk to agent"
+    - "real person"
+    - "customer service"
+
+# Knowledge Channels - RAG-based context for responses
+knowledge:
+  enabled: true
+  max_docs: 5        # Max documents to include in context
+  max_chars: 8000    # Max characters for knowledge context
+
+  channels:
+    # File-based knowledge (markdown docs, FAQs, etc.)
+    - type: file
+      name: docs
+      path: ./knowledge/docs/
+      extensions: [".md", ".txt"]
+      recursive: true
+
+    # URL-based knowledge (website docs, help center)
+    - type: url
+      name: website
+      urls:
+        - https://example.com/docs/
+        - https://example.com/faq/
+      refresh_interval: "24h"
+      follow_links: false
+      max_depth: 1
+
+    # Vector store for semantic search (optional)
+    # - type: vector
+    #   name: embeddings
+    #   provider: pgvector      # pgvector, qdrant, chroma
+    #   connection: "postgres://user:pass@localhost:5432/knowledge"
+    #   collection: documents
+    #   embed_model: text-embedding-3-small
+    #   options:
+    #     embed_url: "https://api.openai.com/v1/embeddings"
